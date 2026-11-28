@@ -16,13 +16,13 @@ Other commands: `npm run build` (production build), `npm run lint` (check code s
 | To change…                                   | Edit this file                 |
 | -------------------------------------------- | ------------------------------ |
 | Any text, dates, links, FAQ, schedule, sponsors, team | `lib/content.ts`      |
-| Colors                                       | `app/globals.css` (the `:root` block at the top) |
+| Colors (night-sky theme from AmStat UCF's club colors) | `app/globals.css` (the `:root` block at the top) |
 | Fonts                                        | `lib/fonts.ts`                 |
 | Section order / remove a section             | `app/page.tsx`                 |
 | Browser tab title + Google description       | `meta` in `lib/content.ts`     |
 | Images (logo, sponsor logos, team photos)    | put files in `public/`, then point to them from `lib/content.ts` |
 | Switch between landing page and full site    | `site.showFullSite` in `lib/content.ts` |
-| Interest form questions / answer choices     | `interestForm` in `lib/content.ts` |
+| Links, emails, socials, Google Forms         | `lib/links.ts`                 |
 
 ## Components
 
@@ -32,9 +32,11 @@ Each section is its own file in `components/`:
 - `Hero.tsx` — name, tagline, dates, location, buttons, host logo + countdown
 - `Countdown.tsx` — live countdown (set `event.countdownTo` in `lib/content.ts`)
 - `Stats.tsx` — row of big numbers (set `stats` to `[]` to hide it)
-- `Landing.tsx` — top of the simple landing page: name, About, buttons, date, AmStat UCF logo
+- `Landing.tsx` — top of the simple landing page: name, About, buttons, date, AmStat UCF logo in orbit, countdown
+- `OrbitLogo.tsx` — the club logo with slowly spinning orbit rings (stops for "reduce motion")
+- `Constellation.tsx` — scroll section where scattered stars form a bell curve (text in `constellation` in `lib/content.ts`)
+- `HelpBuild.tsx` — "Help build Knightalytics" band on the landing page (links to the organizer form)
 - `SponsorInterest.tsx` — "want to sponsor?" band on the landing page
-- `InterestForm.tsx` — the form on the /register page
 - `About.tsx`, `Tracks.tsx`, `Schedule.tsx` (Day 1/Day 2 tabs), `Faq.tsx` (click to expand), `Sponsors.tsx`, `Team.tsx`, `Footer.tsx`
 
 Small shared pieces are in `components/ui/`: `Section` (page width + spacing), `SectionHeading`, `Button`, `Placeholder` (dashed image boxes), `Icon` (social/menu icons).
@@ -44,33 +46,19 @@ Small shared pieces are in `components/ui/`: `Section` (page width + spacing), `
 `site.showFullSite` in `lib/content.ts` picks what the home page shows:
 
 - `false` (now): the simple landing page: event name, About, the "Join the Interest Form" and
-  "Learn More" buttons, date, the AmStat UCF logo, a short FAQ (`landingFaq`), and a sponsor band.
+  "Learn More" buttons, date, the AmStat UCF logo, the "stars → statistics" constellation, a short FAQ (`landingFaq`), a "Help build" band, and a sponsor band.
 - `true`: the full site: `Hero`, `Stats`, `About`, `Tracks`, `Schedule`, `Faq`, `Sponsors`, `Team`.
   Fill in their content in `lib/content.ts` first.
 
-## Interest form (`/register`) — and your backend
+## Forms (Google Forms)
 
-How a submission travels:
+Both forms are Google Forms. Their links live in `lib/links.ts`:
 
-1. **Page:** `app/register/page.tsx` is the page at `/register`. The Register buttons link here.
-2. **Form:** `components/InterestForm.tsx` runs in the browser. On submit it collects the answers into an
-   object shaped like `InterestSubmission` (`lib/interest.ts`) and sends it with
-   `fetch("/api/interest", { method: "POST", body: JSON })`.
-3. **API route:** `app/api/interest/route.ts` runs on the server and receives that JSON.
-   **Right now it's a stub:** it only prints the data in the terminal running `npm run dev` and replies
-   `{ ok: true }`, so the form shows "You're on the list!". Nothing is saved yet.
+- `links.interestForm`: every Register / Interest button points here (through `event.registerUrl`).
+- `links.helpBuildForm`: the "Help build Knightalytics" band (`helpBuild` in `lib/content.ts`).
 
-Your job is step 3: validate the data, then store it. The TODOs in `route.ts` walk through it.
-You can't just write to a file once the site is on Vercel, because each server only lives briefly and
-its disk is wiped. So the data needs an outside home. Common choices:
-
-- **Google Sheets** (via a Google Apps Script web app or the Sheets API): easiest for the club to view and share.
-- **Supabase** (hosted Postgres with a dashboard): a real database with a free tier and a JavaScript client.
-- **A Postgres database from Vercel's Marketplace** (for example Neon): connects to your Vercel project in a few clicks.
-- **MongoDB Atlas**: stores each submission as a JSON-like document, close to what the form already sends.
-
-Whichever you pick, keep its keys or passwords in a `.env.local` file (already ignored by git) and read them in
-`route.ts` with `process.env.YOUR_KEY_NAME`. Add the same variables in Vercel's project settings when you deploy.
+Answers are saved by Google: open the form and check its **Responses** tab (you can link it to a Google Sheet).
+Buttons that go to a form use `<Button newTab>`, which opens a new tab with `rel="noopener noreferrer"`.
 
 ## MLH website checklist
 
@@ -79,18 +67,18 @@ Based on MLH's organizer guide (guide.mlh.com → Hackathon Website). ✅ = buil
 **Now: placeholder site (landing page)**
 
 - ✅ Event date, at least the month: `event.dates`
-- ✅ Pre-registration form with name, email, socials: `/register`
-- ✅ Team support email: `event.contactEmail` (footer)
+- ✅ Pre-registration form with name, email, socials: the interest Google Form (`links.interestForm`)
+- ✅ Team support email: `links.contactEmail` in `lib/links.ts` (footer)
 - ✅ Social media links: `socials` (footer). Replace the `#` links; MLH mentions Facebook, Instagram, TikTok, LinkedIn.
 - ✅ Date to come back for full details: `event.detailsReleaseDate`
 - ✅ Basic FAQ for newcomers: `landingFaq`
-- ✅ Sponsor interest: `event.sponsorEmail` + `SponsorInterest.tsx`
+- ✅ Sponsor interest: `links.sponsorEmail` + `SponsorInterest.tsx`
 
 **Full site (`showFullSite: true`)**
 
-- ✅ Landing: name, logo, dates, registration. Mentor/judge/volunteer interest is the "How would you like to take part?" question on the form.
+- ✅ Landing: name, logo, dates, registration. Mentor/judge/volunteer interest goes on the interest Google Form.
 - ✅ About + team, sponsors with logos and links, FAQ covering MLH's standard topics (`faq`)
-- ✅ Footer: rules link, code of conduct, support email (`footerLinks`, `event.contactEmail`)
+- ✅ Footer: rules link, code of conduct, support email (`footerLinks`, `links.contactEmail`)
 
 **Add at least one month before the event** (not built yet)
 
@@ -107,4 +95,4 @@ Based on MLH's organizer guide (guide.mlh.com → Hackathon Website). ✅ = buil
 ## Notes
 
 - Anything in `[BRACKETS]` is a placeholder to replace.
-- Files that start with `"use client"` (Navbar, Countdown, Schedule, InterestForm) run in the browser because they react to clicks or time. Everything else is rendered ahead of time.
+- Files that start with `"use client"` (Navbar, Countdown, Schedule, Constellation) run in the browser because they react to clicks or time. Everything else is rendered ahead of time.

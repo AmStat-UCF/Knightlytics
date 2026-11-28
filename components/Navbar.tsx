@@ -36,7 +36,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Button href={event.registerUrl}>
+          <Button href={event.registerUrl} newTab>
             {/* Shorter label on phones so the navbar fits */}
             <span className="sm:hidden">Interest Form</span>
             <span className="hidden sm:inline">{event.registerLabel}</span>

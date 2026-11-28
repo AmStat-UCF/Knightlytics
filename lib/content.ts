@@ -1,8 +1,12 @@
+import { links } from "./links";
+
 /**
  * ALL SITE CONTENT LIVES HERE.
  *
  * Fill in the [BRACKETED] placeholders below. The components read from this
  * file, so you never need to open them to change text, dates, or lists.
+ *
+ * Links and emails (socials, contact inbox, rules, etc.) live in lib/links.ts.
  *
  * Tip: to hide a list (e.g. no tier-2 sponsors yet), set it to an empty array [].
  */
@@ -20,8 +24,8 @@ export const site = {
 /** The club hosting the event (logo file lives in /public) */
 export const host = {
   name: "AmStat UCF",
-  logo: "/amstat-logo.png",
-  url: "#", // [CLUB WEBSITE / INSTAGRAM LINK]
+  logo: "/amstat-logo.svg", // the club logo, recolored for a dark background
+  url: links.hostWebsite,
 };
 
 export const event = {
@@ -37,13 +41,11 @@ export const event = {
   // Countdown target in ISO format, e.g. "2027-02-20T09:00:00-05:00".
   // Leave as "" until you know the date.
   countdownTo: "",
-  registerUrl: "/register", // the interest form page (app/register/page.tsx)
+  registerUrl: links.interestForm, // the Google Form (lib/links.ts); opens in a new tab
   registerLabel: "Join the Interest Form",
   learnMoreUrl: "#about", // where "Learn More" goes (e.g. the AmStat UCF website)
   // MLH: tell visitors when to come back for full details (schedule, tracks, prizes)
   detailsReleaseDate: "[DATE]", // e.g. "December 1"
-  contactEmail: "[CONTACT EMAIL]", // MLH: a team inbox for hacker questions
-  sponsorEmail: "[SPONSORSHIP EMAIL]", // can be the same as contactEmail
   year: "[YEAR]",
 };
 
@@ -55,8 +57,8 @@ export const meta = {
 
 /**
  * Navbar links. `href` is "/#" + a section id, so the links also work from
- * the /register page. On the simple landing page only "About" is shown,
- * because the other sections are part of the full site.
+ * any other page. On the simple landing page only About, FAQ, and Sponsors are
+ * shown, because the other sections are part of the full site.
  */
 export const nav = [
   { label: "About", href: "/#about" },
@@ -142,7 +144,7 @@ export const faq = {
     { question: "What else happens besides hacking?", answer: "[Workshops, speakers, games, ...]" },
     { question: "When will I know if I'm accepted? Is there a waitlist?", answer: "[Acceptance timeline and waitlist process.]" },
     { question: "How can I mentor, judge, or volunteer?", answer: "Pick your role on the interest form and we'll reach out." },
-    { question: "I have another question.", answer: "Email us at [CONTACT EMAIL]." },
+    { question: "I have another question.", answer: `Email us at ${links.contactEmail}.` },
   ],
 };
 
@@ -191,7 +193,7 @@ export const sponsors = {
     title: "Want to sponsor Knightalytics?",
     text: "[One line on why companies should sponsor.]",
     buttonLabel: "Get the sponsor packet",
-    href: `mailto:${event.sponsorEmail}`,
+    href: `mailto:${links.sponsorEmail}`,
   },
 };
 
@@ -212,73 +214,40 @@ export const team = {
 
 /** Footer social links. `icon` must be one of: instagram, linkedin, discord, email, github, x */
 export const socials = [
-  { label: "Instagram", href: "#", icon: "instagram" },
-  { label: "LinkedIn", href: "#", icon: "linkedin" },
-  { label: "Discord", href: "#", icon: "discord" },
-  { label: "Email", href: `mailto:${event.contactEmail}`, icon: "email" },
+  { label: "Instagram", href: links.instagram, icon: "instagram" },
+  { label: "LinkedIn", href: links.linkedin, icon: "linkedin" },
+  { label: "Discord", href: links.discord, icon: "discord" },
+  { label: "Email", href: `mailto:${links.contactEmail}`, icon: "email" },
 ] as const;
 
 /** MLH: the footer should link to your rules and code of conduct */
 export const footerLinks = [
-  { label: "Rules", href: "#" }, // [LINK TO RULES PAGE OR DOC]
+  { label: "Rules", href: links.rules },
   { label: "MLH Code of Conduct", href: "https://static.mlh.io/docs/mlh-code-of-conduct.pdf" },
-  { label: "[Past years]", href: "#" },
+  { label: "[Past years]", href: links.pastYears },
 ];
 
-/**
- * INTEREST FORM (/register page)
- * Edit the questions' answer choices here. The form itself is in
- * components/InterestForm.tsx and it sends answers to app/api/interest/route.ts.
- */
-export const interestForm = {
-  heading: "Join the interest list",
-  intro: "Knightalytics is coming soon. Tell us a bit about yourself and we'll email you first when registration opens.",
-  successHeading: "You're on the list!",
-  successText: "Thanks for your interest. We'll be in touch as soon as we have dates and details.",
+/** "Help build Knightalytics" band on the landing page (links to the Google Form in lib/links.ts) */
+export const helpBuild = {
+  title: "Help build Knightalytics",
+  text: "Want to organize UCF's datathon? Join the team behind it.",
+  buttonLabel: "Join the organizing team",
+  href: links.helpBuildForm,
+};
 
-  // Suggestions that pop up while typing a major (people can still type anything)
-  majors: [
-    "Computer Science",
-    "Statistics & Data Science",
-    "Mathematics",
-    "Information Technology",
-    "Computer Engineering",
-    "Electrical Engineering",
-    "Business Analytics",
-    "Finance",
-    "Economics",
-    "Biology",
-    "Psychology",
-    "Undeclared",
-  ],
-  years: ["First year", "Second year", "Third year", "Fourth year", "Fifth year +", "Graduate student", "Alumni", "Other"],
-  heardFrom: [
-    "Instagram",
-    "LinkedIn",
-    "Discord",
-    "Friend or classmate",
-    "Professor or class announcement",
-    "Flyer on campus",
-    "AmStat UCF meeting or member",
-    "Another club or organization",
-    "Email or newsletter",
-    "Tabling event on campus",
-  ],
-  // Lets mentors, judges, and volunteers use the same form (MLH recommends collecting their interest too)
-  roles: ["Participant (hacker)", "Mentor", "Judge", "Volunteer"],
-  experienceLevels: [
-    { value: "none", label: "None yet", hint: "Totally new — that's great!" },
-    { value: "beginner", label: "Beginner", hint: "A class or tutorial or two" },
-    { value: "intermediate", label: "Intermediate", hint: "Some projects with real data" },
-    { value: "advanced", label: "Advanced", hint: "Research, internships, competitions" },
-  ],
-  interests: [
-    "Data visualization",
-    "Machine learning / AI",
-    "Statistics",
-    "Sports analytics",
-    "Health & medicine",
-    "Business & finance",
-    "Social good",
-  ],
+/**
+ * "Stars → statistics" scroll section on the landing page (components/Constellation.tsx).
+ * As visitors scroll, the scattered stars line up into a bell curve.
+ * `before` shows while the stars are scattered, `after` once they've formed the curve.
+ */
+export const constellation = {
+  eyebrow: "Stars → Statistics",
+  before: {
+    title: "Every star is a data point.",
+    text: "Scattered, it's just noise. Keep scrolling.",
+  },
+  after: {
+    title: "Find the pattern.",
+    text: "Turning raw data into something that makes sense. That's a datathon.",
+  },
 };

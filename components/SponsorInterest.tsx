@@ -1,4 +1,5 @@
-import { event, sponsors } from "@/lib/content";
+import { sponsors } from "@/lib/content";
+import { links } from "@/lib/links";
 import Button from "@/components/ui/Button";
 
 /**
@@ -8,13 +9,13 @@ import Button from "@/components/ui/Button";
 export default function SponsorInterest() {
   return (
     <section id="sponsors" className="mx-auto max-w-6xl px-6 py-20">
-      <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-accent px-8 py-7">
+      <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-accent/60 bg-surface/60 px-8 py-7 shadow-[0_0_40px_-12px_#5392c866]">
         <div>
           <p className="text-xl font-extrabold">{sponsors.callout.title}</p>
           <p className="text-[15px] text-muted">
             {sponsors.callout.text} Email{" "}
-            <a href={`mailto:${event.sponsorEmail}`} className="text-accent hover:text-accent-hover">
-              {event.sponsorEmail}
+            <a href={`mailto:${links.sponsorEmail}`} className="text-accent hover:text-accent-hover">
+              {links.sponsorEmail}
             </a>
           </p>
         </div>

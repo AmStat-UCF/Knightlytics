@@ -1,11 +1,11 @@
-import Image from "next/image";
-import { event, host } from "@/lib/content";
+import { event } from "@/lib/content";
 import Button from "@/components/ui/Button";
 import Countdown from "@/components/Countdown";
+import OrbitLogo from "@/components/OrbitLogo";
 
 export default function Hero() {
   return (
-    <section id="top" className="bg-grid border-b border-line">
+    <section id="top" className="bg-nebula border-b border-line">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 md:grid-cols-2 md:py-28">
         {/* Left: text */}
         <div className="flex min-w-0 flex-col gap-7">
@@ -37,7 +37,7 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-wrap gap-3.5">
-            <Button href={event.registerUrl} size="lg">
+            <Button href={event.registerUrl} newTab size="lg">
               {event.registerLabel}
             </Button>
             <Button href={event.learnMoreUrl} size="lg" variant="outline">
@@ -48,13 +48,7 @@ export default function Hero() {
 
         {/* Right: host logo + countdown. Swap the logo for event art later if you make some. */}
         <div className="flex min-w-0 flex-col gap-4">
-          <a
-            href={host.url}
-            className="flex aspect-[5/4] flex-col items-center justify-center gap-4 rounded-2xl border border-line bg-bg p-8 transition-colors hover:border-accent/60"
-          >
-            <span className="font-mono text-xs uppercase tracking-widest text-muted">Hosted by</span>
-            <Image src={host.logo} alt={host.name} width={424} height={542} priority className="h-auto max-h-[78%] w-auto" />
-          </a>
+          <OrbitLogo />
           <Countdown target={event.countdownTo} />
         </div>
       </div>

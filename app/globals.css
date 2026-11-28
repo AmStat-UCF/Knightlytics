@@ -7,16 +7,19 @@
    Fonts are picked in lib/fonts.ts.
    ========================================================= */
 :root {
-  --bg: #0a0a0b;          /* page background */
-  --bg-alt: #0e0e10;      /* alternating section background */
-  --surface: #141416;     /* cards */
-  --line: #2a2a2e;        /* borders */
-  --text: #f5f3ee;        /* main text */
-  --text-soft: #cfcac0;   /* paragraphs */
-  --muted: #a8a39a;       /* labels, captions */
-  --accent: #ffc904;      /* UCF gold — buttons, highlights */
-  --accent-hover: #ffe070;
-  --accent-ink: #0a0a0b;  /* text that sits on top of the accent color */
+  /* Night-sky palette built from AmStat UCF's club colors (amstatucf.org):
+     navy/night backgrounds, the logo's blue, and "starlight" text. */
+  --bg: #060c17;          /* page background: deep space */
+  --bg-alt: #0a1424;      /* alternating section background */
+  --surface: #0d1a2d;     /* cards */
+  --line: #1c2c44;        /* borders */
+  --text: #e6edf5;        /* main text (club "starlight") */
+  --text-soft: #b8c5d6;   /* paragraphs */
+  --muted: #8fa0b4;       /* labels, captions */
+  --accent: #5392c8;      /* AmStat blue: buttons, highlights */
+  --accent-hover: #7fb3e0;
+  --accent-ink: #060c17;  /* text that sits on top of the accent color */
+  --star: #ffc904;        /* UCF gold, used sparingly like a bright star */
 }
 
 @theme inline {
@@ -30,6 +33,7 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
+  --color-star: var(--star);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -46,10 +50,41 @@ body {
   color: var(--text);
 }
 
-/* Faint data-grid background used in the hero */
-.bg-grid {
+/* Starfield: layers of dots, each layer tiled at a different size. Because the
+   tile sizes don't share a common factor, the pattern never visibly repeats.
+   Pure CSS, no images. */
+.bg-stars {
   background-image:
-    linear-gradient(#18181b 1px, transparent 1px),
-    linear-gradient(90deg, #18181b 1px, transparent 1px);
-  background-size: 48px 48px;
+    radial-gradient(circle at 17px 23px, #e6edf5 0.8px, transparent 1.4px),
+    radial-gradient(circle at 61px 97px, #e6edf5b3 0.6px, transparent 1.2px),
+    radial-gradient(circle at 113px 41px, #9cc8ef 1px, transparent 1.6px),
+    radial-gradient(circle at 37px 151px, #e6edf599 0.6px, transparent 1.2px),
+    radial-gradient(circle at 205px 77px, #e6edf5 1.3px, transparent 2px),
+    radial-gradient(circle at 131px 239px, #9cc8efcc 0.9px, transparent 1.5px);
+  background-size:
+    197px 181px,
+    263px 239px,
+    229px 271px,
+    313px 199px,
+    421px 337px,
+    379px 409px;
+}
+
+/* Nebula glow behind the landing hero */
+.bg-nebula {
+  background:
+    radial-gradient(60% 50% at 80% 30%, #5392c833, transparent 70%),
+    radial-gradient(40% 40% at 10% 90%, #7b9cb81f, transparent 70%),
+    var(--bg);
+}
+
+/* Orbit rings spin slowly. Anyone who asked their OS for less motion gets a still picture. */
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+.animate-orbit-slow { animation: orbit 60s linear infinite; }
+.animate-orbit-slower { animation: orbit 110s linear infinite reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-orbit-slower { animation: none; }
 }

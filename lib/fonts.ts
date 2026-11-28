@@ -4,7 +4,7 @@
  * "next/font/google" and swap it in below. Keep the `variable` names the
  * same so the rest of the site picks it up automatically.
  */
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Archivo, Space_Mono } from "next/font/google";
 
 // Headings + body text
 export const bodyFont = Archivo({
@@ -13,8 +13,10 @@ export const bodyFont = Archivo({
   axes: ["wdth"], // lets headings use a narrower width (font-stretch)
 });
 
-// Small "data" labels, times, countdown numbers
-export const codeFont = JetBrains_Mono({
+// Small "mission control" labels, times, countdown numbers.
+// Space Mono isn't a variable font, so list the weights we use.
+export const codeFont = Space_Mono({
   subsets: ["latin"],
+  weight: ["400", "700"],
   variable: "--font-code",
 });

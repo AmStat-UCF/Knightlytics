@@ -1,9 +1,10 @@
 import { event, host, socials, footerLinks } from "@/lib/content";
+import { links } from "@/lib/links";
 import Icon from "@/components/ui/Icon";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-black">
+    <footer className="bg-stars border-t border-line bg-[#040810]">
       <div className="mx-auto flex max-w-6xl flex-col gap-9 px-6 pb-10 pt-14">
         <div className="flex flex-wrap justify-between gap-8">
           <div className="flex max-w-sm flex-col gap-2.5">
@@ -16,8 +17,8 @@ export default function Footer() {
             </a>
             <span className="text-[15px] text-muted">
               Questions? Email{" "}
-              <a href={`mailto:${event.contactEmail}`} className="text-accent hover:text-accent-hover">
-                {event.contactEmail}
+              <a href={`mailto:${links.contactEmail}`} className="text-accent hover:text-accent-hover">
+                {links.contactEmail}
               </a>
             </span>
           </div>
