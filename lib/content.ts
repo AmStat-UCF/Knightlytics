@@ -1,8 +1,12 @@
+import { links } from "./links";
+
 /**
  * ALL SITE CONTENT LIVES HERE.
  *
  * Fill in the [BRACKETED] placeholders below. The components read from this
  * file, so you never need to open them to change text, dates, or lists.
+ *
+ * Links and emails (socials, contact inbox, rules, etc.) live in lib/links.ts.
  *
  * Tip: to hide a list (e.g. no tier-2 sponsors yet), set it to an empty array [].
  */
@@ -21,7 +25,7 @@ export const site = {
 export const host = {
   name: "AmStat UCF",
   logo: "/amstat-logo.png",
-  url: "#", // [CLUB WEBSITE / INSTAGRAM LINK]
+  url: links.hostWebsite,
 };
 
 export const event = {
@@ -42,8 +46,6 @@ export const event = {
   learnMoreUrl: "#about", // where "Learn More" goes (e.g. the AmStat UCF website)
   // MLH: tell visitors when to come back for full details (schedule, tracks, prizes)
   detailsReleaseDate: "[DATE]", // e.g. "December 1"
-  contactEmail: "[CONTACT EMAIL]", // MLH: a team inbox for hacker questions
-  sponsorEmail: "[SPONSORSHIP EMAIL]", // can be the same as contactEmail
   year: "[YEAR]",
 };
 
@@ -142,7 +144,7 @@ export const faq = {
     { question: "What else happens besides hacking?", answer: "[Workshops, speakers, games, ...]" },
     { question: "When will I know if I'm accepted? Is there a waitlist?", answer: "[Acceptance timeline and waitlist process.]" },
     { question: "How can I mentor, judge, or volunteer?", answer: "Pick your role on the interest form and we'll reach out." },
-    { question: "I have another question.", answer: "Email us at [CONTACT EMAIL]." },
+    { question: "I have another question.", answer: `Email us at ${links.contactEmail}.` },
   ],
 };
 
@@ -191,7 +193,7 @@ export const sponsors = {
     title: "Want to sponsor Knightalytics?",
     text: "[One line on why companies should sponsor.]",
     buttonLabel: "Get the sponsor packet",
-    href: `mailto:${event.sponsorEmail}`,
+    href: `mailto:${links.sponsorEmail}`,
   },
 };
 
@@ -212,17 +214,17 @@ export const team = {
 
 /** Footer social links. `icon` must be one of: instagram, linkedin, discord, email, github, x */
 export const socials = [
-  { label: "Instagram", href: "#", icon: "instagram" },
-  { label: "LinkedIn", href: "#", icon: "linkedin" },
-  { label: "Discord", href: "#", icon: "discord" },
-  { label: "Email", href: `mailto:${event.contactEmail}`, icon: "email" },
+  { label: "Instagram", href: links.instagram, icon: "instagram" },
+  { label: "LinkedIn", href: links.linkedin, icon: "linkedin" },
+  { label: "Discord", href: links.discord, icon: "discord" },
+  { label: "Email", href: `mailto:${links.contactEmail}`, icon: "email" },
 ] as const;
 
 /** MLH: the footer should link to your rules and code of conduct */
 export const footerLinks = [
-  { label: "Rules", href: "#" }, // [LINK TO RULES PAGE OR DOC]
+  { label: "Rules", href: links.rules },
   { label: "MLH Code of Conduct", href: "https://static.mlh.io/docs/mlh-code-of-conduct.pdf" },
-  { label: "[Past years]", href: "#" },
+  { label: "[Past years]", href: links.pastYears },
 ];
 
 /**

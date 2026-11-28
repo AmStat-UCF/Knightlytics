@@ -1,4 +1,5 @@
 import { event, host, socials, footerLinks } from "@/lib/content";
+import { links } from "@/lib/links";
 import Icon from "@/components/ui/Icon";
 
 export default function Footer() {
@@ -16,8 +17,8 @@ export default function Footer() {
             </a>
             <span className="text-[15px] text-muted">
               Questions? Email{" "}
-              <a href={`mailto:${event.contactEmail}`} className="text-accent hover:text-accent-hover">
-                {event.contactEmail}
+              <a href={`mailto:${links.contactEmail}`} className="text-accent hover:text-accent-hover">
+                {links.contactEmail}
               </a>
             </span>
           </div>

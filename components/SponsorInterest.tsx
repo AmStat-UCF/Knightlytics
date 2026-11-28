@@ -1,4 +1,5 @@
-import { event, sponsors } from "@/lib/content";
+import { sponsors } from "@/lib/content";
+import { links } from "@/lib/links";
 import Button from "@/components/ui/Button";
 
 /**
@@ -13,8 +14,8 @@ export default function SponsorInterest() {
           <p className="text-xl font-extrabold">{sponsors.callout.title}</p>
           <p className="text-[15px] text-muted">
             {sponsors.callout.text} Email{" "}
-            <a href={`mailto:${event.sponsorEmail}`} className="text-accent hover:text-accent-hover">
-              {event.sponsorEmail}
+            <a href={`mailto:${links.sponsorEmail}`} className="text-accent hover:text-accent-hover">
+              {links.sponsorEmail}
             </a>
           </p>
         </div>
