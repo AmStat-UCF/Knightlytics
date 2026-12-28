@@ -5,17 +5,19 @@ One-page site for Knightalytics, UCF's datathon. Built with Next.js (App Router)
 ## Run it
 
 ```bash
-npm install     # first time only
+npm install     # first time, and after pulling new changes
 npm run dev     # then open http://localhost:3000
 ```
 
 Other commands: `npm run build` (production build), `npm run lint` (check code style).
 
+Making a change? Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 ## Where things live
 
 | To change…                                   | Edit this file                 |
 | -------------------------------------------- | ------------------------------ |
-| Any text, dates, links, FAQ, schedule, sponsors, team | `lib/content.ts`      |
+| Any text, dates, FAQ, schedule, sponsors, team | `lib/content.ts`             |
 | Colors (night-sky theme from AmStat UCF's club colors) | `app/globals.css` (the `:root` block at the top) |
 | Fonts                                        | `lib/fonts.ts`                 |
 | Section order / remove a section             | `app/page.tsx`                 |
@@ -76,7 +78,7 @@ Based on MLH's organizer guide (guide.mlh.com → Hackathon Website). ✅ = buil
 
 **Full site (`showFullSite: true`)**
 
-- ✅ Landing: name, logo, dates, registration. Mentor/judge/volunteer interest goes on the interest Google Form.
+- ✅ Landing: name, logo, dates, registration. Mentor/judge/volunteer interest goes on the "Help build" Google Form (`links.helpBuildForm`); the interest form is for participants.
 - ✅ About + team, sponsors with logos and links, FAQ covering MLH's standard topics (`faq`)
 - ✅ Footer: rules link, code of conduct, support email (`footerLinks`, `links.contactEmail`)
 

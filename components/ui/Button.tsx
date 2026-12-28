@@ -11,7 +11,7 @@ type ButtonProps = {
   newTab?: boolean;
 };
 
-/** A link styled as a button. "primary" = gold, "outline" = bordered. */
+/** A link styled as a button. "primary" = filled with the accent color, "outline" = bordered. */
 export default function Button({
   href,
   children,
