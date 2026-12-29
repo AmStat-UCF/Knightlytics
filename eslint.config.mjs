@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Extra copies of the project that Claude Code keeps on your computer:
+    ".claude/**",
   ]),
 ]);
 

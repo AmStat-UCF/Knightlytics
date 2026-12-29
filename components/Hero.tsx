@@ -22,7 +22,7 @@ export default function Hero() {
 
           <h1 className="text-6xl font-black uppercase leading-[0.9] [font-stretch:75%] sm:text-7xl lg:text-8xl">
             {event.nameParts[0]}
-            {/* Second half of the name goes on its own line, in gold */}
+            {/* Second half of the name goes on its own line, in the accent color */}
             <span className="block text-accent">{event.nameParts[1]}</span>
           </h1>
 
